@@ -58,7 +58,9 @@ class ToolServiceProvider extends ServiceProvider
             return;
         }
 
-        Route::middleware(['nova'])
+        // "nova:api" = nova + Nova Authenticate + Authorize (config nova.api_middleware).
+        // Plain "nova" has no auth, which exposed tokens (incl. plain text reveal) to guests.
+        Route::middleware(['nova:api'])
             ->prefix('nova-vendor/'.static::$name)
             ->group(__DIR__.'/../routes/api.php');
     }
